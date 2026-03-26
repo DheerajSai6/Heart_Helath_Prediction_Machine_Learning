@@ -1,0 +1,214 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+    <link rel="apple-touch-icon" sizes="76x76" href="{% static 'adminstatic/img/apple-icon.png' %}">
+    <link rel="icon" type="image/png" href="{% static 'adminstatic/heart.jpg' %}">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>Healthy Heart-Rate Risk Prediction</title>
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+    <!--     Fonts and icons     -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200" rel="stylesheet" />
+    <link href="https://use.fontawesome.com/releases/v5.0.6/css/all.css" rel="stylesheet">
+    <!-- CSS Files -->
+    <link href="{% static 'adminstatic/css/bootstrap.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'adminstatic/css/now-ui-dashboard.css' %}" rel="stylesheet" />
+    <!-- CSS Just for demo purpose, don't include it in your project -->
+    <link href="{% static 'adminstatic/demo/demo.css' %}" rel="stylesheet" />
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+</head>
+
+<body class="">
+
+    {% if messages %}
+      {% for message in messages %}
+      {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+      <script>swal({
+              title: "Success!",
+              text: "{{message}}",
+              icon: "success",
+              button: "OK",
+          });
+      </script>
+      
+      {% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+      <script>swal({
+              title: "Warning :)",
+              text: "{{message}}",
+              icon: "warning",
+              button: "OK",
+           
+          });
+      </script>
+      {% elif message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
+      <script>swal({
+              title: "info :)",
+              text: "{{message}}",
+              icon: "info",
+              button: "OK",
+          });
+      </script>
+      {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+      <script>swal({
+              title: "error :)",
+              text: "{{message}}",
+              icon: "error",
+              button: "OK",
+          });
+      </script>
+      {% endif %}
+      {% endfor %}
+      {% endif %}
+    <div class="wrapper ">
+        <div class="sidebar" data-color="orange">
+            <!--
+        Tip 1: You can change the color of the sidebar using: data-color="blue | green | orange | red | yellow"
+    -->
+            <div class="logo">
+                <a href="{% url 'admindashboard' %}" class="simple-text logo-normal">
+                    <h4 class="" style="margin-left: 60px;">ADMIN</h4>
+                </a>
+            </div>
+            <div class="sidebar-wrapper">
+                <ul class="nav">
+                    <li>
+                        <a href="{% url 'admindashboard' %}">
+                            <i class="now-ui-icons design_app"></i>
+                            <p style="font-size: 15px;">Dashboard</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#element" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="now-ui-icons users_single-02"></i> <span style="font-size: 14px;">User Management</span></a>
+                        <ul class="collapse list-unstyled" id="element">
+                           <li><a href="{% url 'pendingusers' %}"><span style="font-size: 13px;" class="ml-5">>Pending Users</span></a></li>
+                           <li><a href="{% url 'allusers' %}"></i><span style="font-size: 13px;" class="ml-5">>All Users</span></a></li>
+                        </ul>
+                     </li>
+                     <li>
+                        <a href="#apps" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="now-ui-icons media-2_sound-wave"></i><span style="font-size: 14px;">Heart Dataset</span></a>
+                        <ul class="collapse list-unstyled" id="apps">
+                           <li><a href="{% url 'uploaddataset' %}"> <span style="font-size: 13px;" class="ml-5">>Upload Dataset</span></a></li>
+                           <li><a href="{% url 'viewdataset' %}"> <span style="font-size: 13px;" class="ml-5">>View Dataset</span></a></li>
+                        </ul>
+                     </li>
+                     <li>
+                        <a href="#ap" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="now-ui-icons objects_globe"></i><span style="font-size: 14px;">Algorithm</span></a>
+                        <ul class="collapse list-unstyled" id="ap">
+                            <li><a href="{% url 'randomforestalgo' %}"><span style="font-size: 13px;" class="ml-5"  >>Random Forest</span></a></li>
+                            <li><a href="{% url 'decisiontreealgo' %}"> <span style="font-size: 13px;" class="ml-5"  >>Decision Tree</span></a></li>
+                            <li><a href="{% url 'logisticregessionalgo' %}"><span style="font-size: 13px;"class="ml-5"  >>Logistic Regression</span></a></li>
+                            <li><a href="{% url 'svmalgo' %}"> <span style="font-size: 13px;"class="ml-5"  >>SVM</span></a></li>
+                            <li><a href="{% url 'naivebayesalgo' %}"><span style="font-size: 13px;"class="ml-5"  >>Naive Bayes</span></a></li>
+                            <li><a href="{% url 'knnalgo' %}"> <span style="font-size: 13px;"class="ml-5"  >>KNN</span></a></li>
+                        </ul>
+                    </li>
+                     <li>
+                        <a href="#a" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="now-ui-icons business_chart-bar-32"></i><span style="font-size: 14px;">Graph Analysis</span></a>
+                        <ul class="collapse list-unstyled" id="a">
+                           <li><a href="{% url 'comparisiongraph' %}"><span style="font-size: 13px;"class="ml-5"  >>Comparision Graph</span></a></li>
+                        </ul>
+                     </li>
+                </ul>
+            </div>
+        </div>
+        <div class="main-panel">
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-transparent  navbar-absolute bg-primary fixed-top">
+                <div class="container-fluid">
+                    <div class="navbar-wrapper">
+                        <div class="navbar-toggle">
+                            <button type="button" class="navbar-toggler">
+                                <span class="navbar-toggler-bar bar1"></span>
+                                <span class="navbar-toggler-bar bar2"></span>
+                                <span class="navbar-toggler-bar bar3"></span>
+                            </button>
+                        </div>
+                        <a style="font-size: larger;" class="navbar-brand" href="#pablo">Random Forest</a>
+                    </div>
+                    <a href="{% url 'adminlogout' %}">
+                        <button style="font-size:medium; background-color:rgb(178, 215, 244); border-radius:4px;" >Logout</button>
+                    </a>
+                </div>
+            </nav>
+            <!-- End Navbar -->
+            <div class="panel-header panel-header-sm">
+            </div><br><br>
+            <a href="{% url 'randombtn' %}">
+                <button class="d-flex m-auto btn btn-primary" style="font-weight: 500;font-size: medium;" >Run Algorithm</button>
+            </a>
+            <div class="midde_cont">
+                <div class="container-fluid">
+                   <!-- row -->
+                   <div class="row">
+                      <!-- table section -->
+                      <div class="col-md-12">
+                         <div class="white_shd full margin_bottom_30">
+                            <div class="card table_section padding_infor_info" style="margin-top: 40px;">
+                               <div class="table-responsive-sm">
+                                  <table class="table table-hover">
+                                     <thead>
+                                        <tr style="text-align: center;">
+                                           <th style="text-align: center;font-weight: 500;">Name Of Algorithm</th>
+                                           <th style="text-align: center;font-weight: 500;">Accuracy</th>
+                                           <th style="text-align: center;font-weight: 500;">Precession</th>
+                                           <th style="text-align: center;font-weight: 500;">F1 Score</th>
+                                           <th style="text-align: center;font-weight: 500;">Recall</th>
+                                        </tr>
+                                     </thead>
+                                     <tbody>
+                                        <tr style="text-align: center;">
+                                           <td>{{i.Name}}</td>
+                                           <td>{{i.Accuracy}}</td>
+                                           <td>{{i.Precession}}</td>
+                                           <td>{{i.F1_Score}}</td>
+                                           <td>{{i.Recall}}</td>
+                                     </tbody>
+                                  </table>
+                               </div>
+                            </div>
+                         </div>
+                      </div>
+                      <!-- table section -->
+                    </div>  
+                </div>
+            </div> 
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-12 text-center"><br><br>
+                          <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This project is made <i class="icon-heart" style="color: red;" aria-hidden="true"></i> by <a href="https://www.manacinfotech.in/" target="_blank">manacinfotech</a>
+                <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
+                        </div>
+                      </div>
+                </div>
+            </footer> 
+        </div>
+    </div>
+</body>
+<!--   Core JS Files   -->
+<script src="{% static 'adminstatic/js/core/jquery.min.js' %}"></script>
+<script src="{% static 'adminstatic/js/core/popper.min.js' %}"></script>
+<script src="{% static 'adminstatic/js/core/bootstrap.min.js' %}"></script>
+<script src="{% static 'adminstatic/js/plugins/perfect-scrollbar.jquery.min.js' %}"></script>
+<!--  Google Maps Plugin    -->
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_KEY_HERE"></script>
+<!-- Chart JS -->
+<script src="{% static 'adminstatic/js/plugins/chartjs.min.js' %}"></script>
+<!--  Notifications Plugin    -->
+<script src="{% static 'adminstatic/js/plugins/bootstrap-notify.js' %}"></script>
+<!-- Control Center for Now Ui Dashboard: parallax effects, scripts for the example pages etc -->
+<script src="{% static 'adminstatic/js/now-ui-dashboard.js' %}"></script>
+<!-- Now Ui Dashboard DEMO methods, don't include it in your project! -->
+<script src="{% static 'adminstatic/demo/demo.js' %}"></script>
+<script>
+    $(document).ready(function() {
+        // Javascript method's body can be found in assets/js/demos.js
+        demo.initGoogleMaps();
+    });
+</script>
+
+</html>

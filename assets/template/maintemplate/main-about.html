@@ -1,0 +1,346 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/png" href="{% static 'adminstatic/heart.jpg' %}">
+
+    <title>Healthy Heart-Rate Risk Prediction</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+    <link href="https://fonts.googleapis.com/css?family=Work+Sans:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'mainstatic/css/open-iconic-bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'mainstatic/css/animate.css' %}">
+    
+    <link rel="stylesheet" href="{% static 'mainstatic/css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'mainstatic/css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'mainstatic/css/magnific-popup.css' %}">
+
+    <link rel="stylesheet" href="{% static 'mainstatic/css/aos.css' %}">
+
+    <link rel="stylesheet" href="{% static 'mainstatic/css/ionicons.min.css' %}">
+
+    <link rel="stylesheet" href="{% static 'mainstatic/css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'mainstatic/css/jquery.timepicker.css' %}">
+
+    
+    <link rel="stylesheet" href="{% static 'mainstatic/css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'mainstatic/css/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'mainstatic/css/style.css' %}">
+
+    <link rel="stylesheet" 
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" 
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" 
+        crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js" 
+        integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" 
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" 
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" 
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" 
+        crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" 
+        crossorigin="anonymous"></script>
+
+		<!-- <style>
+			h2 {
+			  text-shadow: 2px 2px royalblue;
+			}
+			</style> -->
+
+      <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+  </head>
+  <body>
+
+    {% if messages %}
+      {% for message in messages %}
+      {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+      <script>swal({
+              title: "Success!",
+              text: "{{message}}",
+              icon: "success",
+              button: "OK",
+          });
+      </script>
+      
+      {% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+      <script>swal({
+              title: "Warning :)",
+              text: "{{message}}",
+              icon: "warning",
+              button: "OK",
+           
+          });
+      </script>
+      {% elif message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
+      <script>swal({
+              title: "info :)",
+              text: "{{message}}",
+              icon: "info",
+              button: "OK",
+          });
+      </script>
+      {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+      <script>swal({
+              title: "error :)",
+              text: "{{message}}",
+              icon: "error",
+              button: "OK",
+          });
+      </script>
+      {% endif %}
+      {% endfor %}
+      {% endif %}
+	  <nav style="height: 100px;" class="navbar navbar-expand-lg navbar-light bg-light ftco-navbar-light" id="ftco-navbar">
+	    <div class="container d-flex align-items-center">
+				<!-- <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+	        <span class="oi oi-menu"></span> 
+	      </button> -->
+	      <div class="collapse navbar-collapse" id="ftco-nav"><div class="col-lg-2 pr-4 align-items-center">
+          <a style="font-size: 42px; color:skyblue" class="navbar-brand" href="{% url 'home' %}">H <span style="color:skyblue" class="mr-2">H</span><span style="color:skyblue">R</span>
+            <svg style="color: red;" xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-heart-pulse-fill" viewBox="0 0 16 16">
+              <path d="M1.475 9C2.702 10.84 4.779 12.871 8 15c3.221-2.129 5.298-4.16 6.525-6H12a.5.5 0 0 1-.464-.314l-1.457-3.642-1.598 5.593a.5.5 0 0 1-.945.049L5.889 6.568l-1.473 2.21A.5.5 0 0 1 4 9H1.475Z"/>
+              <path d="M.88 8C-2.427 1.68 4.41-2 7.823 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C11.59-2 18.426 1.68 15.12 8h-2.783l-1.874-4.686a.5.5 0 0 0-.945.049L7.921 8.956 6.464 5.314a.5.5 0 0 0-.88-.091L3.732 8H.88Z"/>
+            </svg>
+          </a>
+        </div>
+	        <ul class="navbar-nav mr-auto" style="margin-left:25rem">
+	        	<li class="nav-item "><a style="font-size: 20px;" href="{% url 'home' %}" class="nav-link pl-0">Home</a></li>
+	        	<li class="nav-item "><a style="font-size: 20px;" href="{% url 'login' %}" class="nav-link">User</a></li>
+	        	<li class="nav-item"><a style="font-size: 20px;" href="{% url 'admin' %}" class="nav-link">Admin</a></li>
+	        	<li class="nav-item active"><a style="font-size: 20px;" href="{% url 'about' %}" class="nav-link">About</a></li>
+	          <li class="nav-item"><a style="font-size: 20px;" href="{% url 'contact' %}" class="nav-link">Contact</a></li>
+	        </ul>
+	      </div>
+	    </div>
+	  </nav>
+    <!-- END nav -->
+    
+    <section class="hero-wrap hero-wrap-2" style="background-image: url('images/bg_1.jpg');" data-stellar-background-ratio="0.5">
+      <div class="overlay"></div>
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+          <div class="col-md-9 ftco-animate text-center">
+            <h1 class="mb-2 bread">About Us</h1>
+            <p class="breadcrumbs"><span class="mr-2"><a href="{% url 'home' %}">Home <i class="ion-ios-arrow-forward"></i></a></span> <span>About us <i class="ion-ios-arrow-forward"></i></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+		
+		<section class="ftco-section ftco-no-pt ftc-no-pb">
+			<div class="container">
+				<div class="row no-gutters">
+					<div class="col-md-5 p-md-5 img img-2 mt-5 mt-md-0" style="background-image: url({% static 'mainstatic/images/about.jpg' %});">
+					</div>
+					<div class="col-md-7 wrap-about py-4 py-md-5 ftco-animate">
+	          <div class="heading-section mb-5">
+	          	<div class="pl-md-5 ml-md-5">
+		          	<span class="subheading">About Dr.care</span>
+		            <h2 class="mb-4" style="font-size: 28px;">Medical specialty concerned with the care of acutely ill hospitalized patients</h2>
+	            </div>
+	          </div>
+	          <div class="pl-md-5 ml-md-5 mb-5">
+							<p>On her way she met a copy. The copy warned the Little Blind Text, that where it came from it would have been rewritten a thousand times and everything that was left from its origin would be the word.</p>
+							<div class="row mt-5 pt-2">
+								<div class="col-lg-6">
+									<div class="services-2 d-flex">
+										<div class="icon mt-2 mr-3 d-flex justify-content-center align-items-center"><span class="flaticon-first-aid-kit"></span></div>
+										<div class="text">
+											<h3>Primary Care</h3>
+											<p>Far far away, behind the word mountains, far from the countries Vokalia.</p>
+										</div>
+									</div>
+								</div>
+								<div class="col-lg-6">
+									<div class="services-2 d-flex">
+										<div class="icon mt-2 mr-3 d-flex justify-content-center align-items-center"><span class="flaticon-dropper"></span></div>
+										<div class="text">
+											<h3>Lab Test</h3>
+											<p>Far far away, behind the word mountains, far from the countries Vokalia.</p>
+										</div>
+									</div>
+								</div>
+								<div class="col-lg-6">
+									<div class="services-2 d-flex">
+										<div class="icon mt-2 mr-3 d-flex justify-content-center align-items-center"><span class="flaticon-experiment-results"></span></div>
+										<div class="text">
+											<h3>Symptom Check</h3>
+											<p>Far far away, behind the word mountains, far from the countries Vokalia.</p>
+										</div>
+									</div>
+								</div>
+								<div class="col-lg-6">
+									<div class="services-2 d-flex">
+										<div class="icon mt-2 mr-3 d-flex justify-content-center align-items-center"><span class="flaticon-heart-rate"></span></div>
+										<div class="text">
+											<h3>Heart Rate</h3>
+											<p>Far far away, behind the word mountains, far from the countries Vokalia.</p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+    
+    
+    <section class="ftco-section testimony-section bg-light">
+      <div class="container">
+        <div class="row justify-content-center mb-5 pb-2">
+          <div class="col-md-8 text-center heading-section ftco-animate">
+          	<span class="subheading">Testimonials</span>
+            <h2 class="mb-4">Our Patients Says About Us</h2>
+            <p>Separated they live in. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country</p>
+          </div>
+        </div>
+        <div class="row ftco-animate justify-content-center">
+          <div class="col-md-8">
+            <div class="carousel-testimony owl-carousel">
+              <div class="item">
+                <div class="testimony-wrap d-flex">
+                  <div class="user-img mr-4" style="background-image: url({% static 'mainstatic/images/person_1.jpg' %})">
+                  </div>
+                  <div class="text ml-2 bg-light">
+                  	<span class="quote d-flex align-items-center justify-content-center">
+                      <i class="icon-quote-left"></i>
+                    </span>
+                    <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+                    <p class="name">Racky Henderson</p>
+                    <span class="position">Farmer</span>
+                  </div>
+                </div>
+              </div>
+              <div class="item">
+                <div class="testimony-wrap d-flex">
+                  <div class="user-img mr-4" style="background-image: url({% static 'mainstatic/images/person_2.jpg' %})">
+                  </div>
+                  <div class="text ml-2 bg-light">
+                  	<span class="quote d-flex align-items-center justify-content-center">
+                      <i class="icon-quote-left"></i>
+                    </span>
+                    <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+                    <p class="name">Henry Dee</p>
+                    <span class="position">Businessman</span>
+                  </div>
+                </div>
+              </div>
+              <div class="item">
+                <div class="testimony-wrap d-flex">
+                  <div class="user-img mr-4" style="background-image: url({% static 'mainstatic/images/person_3.jpg' %})">
+                  </div>
+                  <div class="text ml-2 bg-light">
+                  	<span class="quote d-flex align-items-center justify-content-center">
+                      <i class="icon-quote-left"></i>
+                    </span>
+                    <p>Your heart rate is an important indicator of your overall health too. When your heart rate is too fast or too slow, that can be a sign of heart or other health problems.</p>
+                    <p class="name">Mark Huff</p>
+                    <span class="position">Students</span>
+                  </div>
+                </div>
+              </div>
+              <div class="item">
+                <div class="testimony-wrap d-flex">
+                  <div class="user-img mr-4" style="background-image: url({% static 'mainstatic/images/person_4.jpg' %})">
+                  </div>
+                  <div class="text ml-2 bg-light">
+                  	<span class="quote d-flex align-items-center justify-content-center">
+                      <i class="icon-quote-left"></i>
+                    </span>
+                    <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+                    <p class="name">Rodel Golez</p>
+                    <span class="position">Striper</span>
+                  </div>
+                </div>
+              </div>
+              <div class="item">
+                <div class="testimony-wrap d-flex">
+                  <div class="user-img mr-4" style="background-image: url({% static 'mainstatic/images/person_1.jpg' %})">
+                  </div>
+                  <div class="text ml-2 bg-light">
+                  	<span class="quote d-flex align-items-center justify-content-center">
+                      <i class="icon-quote-left"></i>
+                    </span>
+                    <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+                    <p class="name">Ken Bosh</p>
+                    <span class="position">Manager</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <footer class=" ftco-footer ftco-bg-dark ftco-section d-flex justify-content-evenly" style="">
+      <div class="d-flex flex-column">
+          <div class=" d-flex ">
+          <div class=" col-3 ftco-footer-widget mb-5 ml-5">
+            <h2 style="text-align: center; " class="ftco-heading-2 logo">H<span>HR</span></h2>
+            <p style="">Your heart rate is an important indicator of your overall health too. When your heart rate is too fast or too slow, that can be a sign of heart or other health problems.</p>
+          </div>
+          <div class="ftco-footer-widget text-center d-flex flex-column justify-content-center" style="" >
+            <h2 style="text-align: center; color:royalblue" class="ftco-heading-2">Have a Questions?</h2>
+            <!-- <ul> -->
+              <p><a href="#"></a><span class="icon icon-map-marker" style="color: red;"></span><span style="text-align: center; color:" class="ml-3"> Hyderabad, Telangana </span></p>
+              <p><a><span class="icon icon-phone" style="color: green;"></span><span style="text-align: center;"  class="text ml-3">085558 87986</span></a></p>
+              <p ><a><span class="icon icon-envelope" style="color: yellow;"></span><span style="text-align: center;" class="text ml-3">projects@manacinfotech.in</span></a></p>
+            <!-- </ul> -->
+          </div>
+        
+          <div class="col-4 text-center" >
+            <div class="ftco-footer-widget" style="">
+              <h2 style="color: royalblue; text-align: center;" class="ftco-heading-2">Links</h2>
+              <ul class="list-unstyled">
+              <li style="text-align: center;"><a href="{% url 'home' %}"><span class="ion-ios-arrow-round-forward mr-2"></span>Home</a></li>
+              <li style="text-align: center;"><a href="{% url 'login' %}"><span class="ion-ios-arrow-round-forward mr-2"></span>User</a></li>
+              <li style="text-align: center;"><a href="{% url 'admin' %}"><span class="ion-ios-arrow-round-forward mr-2"></span>Admin</a></li>
+              <li style="text-align: center;"><a href="{% url 'about' %}"><span class="ion-ios-arrow-round-forward mr-2"></span>About</a></li>
+              <li style="text-align: center;"><a href="{% url 'contact' %}"><span class="ion-ios-arrow-round-forward mr-2"></span>Contact</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- </div> -->
+  
+        <!-- <div class="row"> -->
+        <div class=" text-center"><br><br>
+    
+          <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+          Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This project is made with <i class="icon-heart" style="color: red;" aria-hidden="true"></i> by <a href="https://www.manacinfotech.in/" target="_blank">manacinfotech</a>
+          <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
+        </div>
+      </div>
+    </footer>
+
+  <!-- loader -->
+  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+
+
+  <script src="{% static 'mainstatic/js/jquery.min.js' %}"></script>
+  <script src="{% static 'mainstatic/js/jquery-migrate-3.0.1.min.js' %}"></script>
+  <script src="{% static 'mainstatic/js/popper.min.js' %}"></script>
+  <script src="{% static 'mainstatic/js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'mainstatic/js/jquery.easing.1.3.js' %}"></script>
+  <script src="{% static 'mainstatic/js/jquery.waypoints.min.js' %}"></script>
+  <script src="{% static 'mainstatic/js/jquery.stellar.min.js' %}"></script>
+  <script src="{% static 'mainstatic/js/owl.carousel.min.js' %}"></script>
+  <script src="{% static 'mainstatic/js/jquery.magnific-popup.min.js' %}"></script>
+  <script src="{% static 'mainstatic/js/aos.js' %}"></script>
+  <script src="{% static 'mainstatic/js/jquery.animateNumber.min.js' %}"></script>
+  <script src="{% static 'mainstatic/js/bootstrap-datepicker.js' %}"></script>
+  <script src="{% static 'mainstatic/js/jquery.timepicker.min.js' %}"></script>
+  <script src="{% static 'mainstatic/js/scrollax.min.js' %}"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+  <script src="{% static 'mainstatic/js/google-map.js' %}"></script>
+  <script src="{% static 'mainstatic/js/main.js' %}"></script>
+    
+  </body>
+</html>
